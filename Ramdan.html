@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Ramadan 🎉</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: #e0e0e0;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 800px;
+    margin: auto;
+    padding: 30px;
+}
+
+h1 {
+    font-size: 3em;
+    color: #4fc3f7;
+    margin-bottom: 10px;
+    animation: fadeInDown 1.2s ease;
+}
+
+h2 {
+    font-size: 1.4em;
+    color: #81d4fa;
+    animation: fadeInUp 1.2s ease;
+}
+
+img {
+    width: 240px;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid #4fc3f7;
+    margin: 25px 0;
+    box-shadow: 0 0 25px rgba(79, 195, 247, 0.7);
+    animation: float 4s ease-in-out infinite;
+}
+
+p {
+    font-size: 1.1em;
+    line-height: 1.7;
+    color: #d0d0d0;
+    max-width: 650px;
+    margin: auto;
+    animation: fadeIn 2s ease;
+}
+
+button {
+    margin-top: 25px;
+    background: #4fc3f7;
+    color: #002b36;
+    border: none;
+    padding: 14px 30px;
+    border-radius: 30px;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #29b6f6;
+    transform: scale(1.05);
+}
+
+.footer {
+    margin-top: 40px;
+    font-size: 1em;
+    color: #90caf9;
+}
+
+/* Animations */
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* Confetti */
+.confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    top: -10px;
+    border-radius: 50%;
+    animation: fall 3s linear forwards;
+    z-index: 999;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🎂 Happy Birthday Ramadan 🎉</h1>
+    <h2>Wishing you strength, success, and endless achievements 💪</h2>
+
+    <img src="photo.png" alt="Ramadan Photo">
+
+    <p>
+        Happy Birthday Ramadan! 🎊<br><br>
+        May this year bring you success, confidence, and powerful new beginnings.<br>
+        Keep chasing your goals and never stop believing in yourself. 🚀
+    </p>
+
+    <button onclick="celebrate()">🔥 Celebrate 🔥</button>
+
+    <div class="footer">
+        Respect & Best Wishes 🤍<br>
+        — From your people
+    </div>
+</div>
+
+<script>
+function celebrate() {
+    const colors = ['#4fc3f7', '#81d4fa', '#ffffff', '#29b6f6'];
+    for (let i = 0; i < 150; i++) {
+        let confetti = document.createElement('div');
+        confetti.classList.add('confetti');
+        confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        confetti.style.left = Math.random() * window.innerWidth + 'px';
+        confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+        confetti.style.width = confetti.style.height = (Math.random() * 8 + 6) + 'px';
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 4000);
+    }
+}
+</script>
+
+</body>
+</html>
